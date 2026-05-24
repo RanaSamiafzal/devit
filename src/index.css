@@ -1,0 +1,418 @@
+/* Sahara Design System - DevIT */
+:root {
+  /* Colors */
+  --primary: #c2652a; /* Burnt Sienna */
+  --primary-hover: #a54f1d;
+  --primary-container: #e08850;
+  --primary-light: #fbe8d8;
+  
+  --secondary: #78706a;
+  --secondary-hover: #5d5651;
+  --secondary-container: #eae2da;
+  
+  --tertiary: #8c3c3c; /* Dusty Rose */
+  --tertiary-container: #d47070;
+  
+  --background: #faf5ee; /* Warm Linen */
+  --surface: #faf5ee;
+  --surface-dim: #dcd6cc;
+  --surface-bright: #faf5ee;
+  
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6f0e8;
+  --surface-container: #f2ece4;
+  --surface-container-high: #ece6dc;
+  --surface-container-highest: #e6e0d6;
+  
+  --on-background: #3a302a; /* Warm Charcoal */
+  --on-surface: #3a302a;
+  --on-surface-variant: #605850;
+  --on-primary: #ffffff;
+  
+  --outline: rgba(216, 208, 200, 0.6); /* Warm border */
+  --outline-hover: rgba(154, 144, 136, 0.8);
+  
+  --error: #c0392b;
+  --error-container: #fce4e0;
+  --success: #2e7d32;
+  --success-container: #e8f5e9;
+
+  /* Typography */
+  --font-headline: 'EB Garamond', Georgia, serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 24px rgba(58, 48, 42, 0.04);
+  --shadow-medium: 0 8px 32px rgba(58, 48, 42, 0.06);
+  --shadow-elevated: 0 16px 48px rgba(58, 48, 42, 0.08);
+
+  /* Shape & Spacing */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base resets */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--on-background);
+  background-color: var(--background);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Layout Utilities */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-grow: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Typography elements */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--on-background);
+}
+
+p, span, li, label, input, textarea, button {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-container-low);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-dim);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--surface-container-low);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+/* Premium Typography Patterns */
+.title-hero {
+  font-size: clamp(3rem, 7vw, 4.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+
+.title-section {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.title-card {
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.text-lead {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+  font-weight: 300;
+}
+
+.text-small {
+  font-size: 0.875rem;
+  color: var(--secondary);
+}
+
+/* Premium Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(194, 101, 42, 0.15);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--on-background);
+  border-color: var(--outline);
+}
+
+.btn-secondary:hover {
+  border-color: var(--on-background);
+  background-color: rgba(58, 48, 42, 0.02);
+  transform: translateY(-2px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--primary);
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-text:hover {
+  color: var(--primary-hover);
+}
+
+.btn-text::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 1px;
+  background-color: currentColor;
+  transition: var(--transition-smooth);
+}
+
+.btn-text:hover::after {
+  width: 100%;
+}
+
+/* Cards & Containers */
+.card {
+  background-color: var(--surface-container-lowest);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-soft);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-medium);
+  border-color: rgba(194, 101, 42, 0.3);
+  transform: translateY(-4px);
+}
+
+/* Navigation patterns */
+.navbar {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--outline);
+  position: sticky;
+  top: 0;
+  background-color: rgba(250, 245, 238, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--on-surface-variant);
+  position: relative;
+  padding: 6px 0;
+}
+
+.nav-link:hover {
+  color: var(--on-background);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--primary);
+  transition: var(--transition-smooth);
+}
+
+.nav-link.active {
+  color: var(--on-background);
+  font-weight: 500;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Footer patterns */
+.footer {
+  background-color: var(--surface-container-low);
+  border-top: 1px solid var(--outline);
+  padding: 64px 0 32px 0;
+  margin-top: auto;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Responsive Grid columns */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--on-surface);
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--outline);
+  background-color: var(--surface-container-lowest);
+  color: var(--on-background);
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+}
+
+.form-input:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(194, 101, 42, 0.15);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Mobile responsive breakpoints */
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+  
+  .nav-links {
+    display: none; /* We can add a hamburger trigger */
+  }
+  
+  .title-hero {
+    font-size: 2.5rem;
+  }
+  
+  .title-section {
+    font-size: 2rem;
+  }
+}
